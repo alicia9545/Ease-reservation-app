@@ -1,0 +1,49 @@
+npm warn tar TAR_ENTRY_ERROR UNKNOWN: unknown error, open 'c:\Users\alicia\Downloads\skybook-api-flightguard\skybook-api\node_modules\jsonwebtoken\lib\asymmetricKeyDetailsSupported.js'
+npm warn tar TAR_ENTRY_ERROR UNKNOWN: unknown error, open 'c:\Users\alicia\Downloads\skybook-api-flightguard\skybook-api\node_modules\jws\lib\data-stream.js'
+npm warn tar TAR_ENTRY_ERROR UNKNOWN: unknown error, open 'c:\Users\alicia\Downloads\skybook-api-flightguard\skybook-api\node_modules\express-rate-limit\dist\index.cjs'
+npm warn tar TAR_ENTRY_ERROR UNKNOWN: unknown error, open 'c:\Users\alicia\Downloads\skybook-api-flightguard\skybook-api\node_modules\function-bind\index.js'
+npm warn tar TAR_ENTRY_ERROR UNKNOWN: unknown error, open 'c:\Users\alicia\Downloads\skybook-api-flightguard\skybook-api\node_modules\debug\package.json'
+npm error code 1
+npm error path c:\Users\alicia\Downloads\skybook-api-flightguard\skybook-api\node_modules\better-sqlite3
+npm error command failed
+npm error command C:\Windows\system32\cmd.exe /d /s /c node-gyp rebuild
+npm error gyp info it worked if it ends with ok
+npm error gyp info using node-gyp@11.2.0
+npm error gyp info using node@22.19.0 | win32 | x64
+npm error gyp info find Python using Python version 3.12.2 found at "C:\Users\alicia\AppData\Local\Programs\Python\Python312\python.exe"
+npm error gyp ERR! find VS 
+npm error gyp ERR! find VS msvs_version not set from command line or npm config
+npm error gyp ERR! find VS VCINSTALLDIR not set, not running in VS Command Prompt
+npm error gyp ERR! find VS could not use PowerShell to find Visual Studio 2017 or newer, try re-running with '--loglevel silly' for more details.
+npm error gyp ERR! find VS 
+npm error gyp ERR! find VS Failure details: undefined
+npm error gyp ERR! find VS could not use PowerShell to find Visual Studio 2017 or newer, try re-running with '--loglevel silly' for more details.
+npm error gyp ERR! find VS 
+npm error gyp ERR! find VS Failure details: undefined
+npm error gyp ERR! find VS not looking for VS2017 as it is only supported up to Node.js 21
+npm error gyp ERR! find VS not looking for VS2017 as it is only supported up to Node.js 21
+npm error gyp ERR! find VS not looking for VS2017 as it is only supported up to Node.js 21
+npm error gyp ERR! find VS not looking for VS2015 as it is only supported up to Node.js 18
+npm error gyp ERR! find VS not looking for VS2013 as it is only supported up to Node.js 8
+npm error gyp ERR! find VS 
+npm error gyp ERR! find VS **************************************************************
+npm error gyp ERR! find VS You need to install the latest version of Visual Studio
+npm error gyp ERR! find VS including the "Desktop development with C++" workload.
+npm error gyp ERR! find VS For more information consult the documentation at:
+npm error gyp ERR! find VS https://github.com/nodejs/node-gyp#on-windows
+npm error gyp ERR! find VS **************************************************************
+npm error gyp ERR! find VS 
+npm error gyp ERR! configure error 
+npm error gyp ERR! stack Error: Could not find any Visual Studio installation to use
+npm error gyp ERR! stack at VisualStudioFinder.fail (C:\Program Files\nodejs\node_modules\npm\node_modules\node-gyp\lib\find-visualstudio.js:118:11)
+npm error gyp ERR! stack at VisualStudioFinder.findVisualStudio (C:\Program Files\nodejs\node_modules\npm\node_modules\node-gyp\lib\find-visualstudio.js:74:17)
+npm error gyp ERR! stack at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+npm error gyp ERR! stack at async createBuildDir (C:\Program Files\nodejs\node_modules\npm\node_modules\node-gyp\lib\configure.js:112:18)
+npm error gyp ERR! stack at async run (C:\Program Files\nodejs\node_modules\npm\node_modules\node-gyp\bin\node-gyp.js:81:18)
+npm error gyp ERR! System Windows_NT 10.0.19045
+npm error gyp ERR! command "C:\\Program Files\\nodejs\\node.exe" "C:\\Program Files\\nodejs\\node_modules\\npm\\node_modules\\node-gyp\\bin\\node-gyp.js" "rebuild"
+npm error gyp ERR! cwd c:\Users\alicia\Downloads\skybook-api-flightguard\skybook-api\node_modules\better-sqlite3
+npm error gyp ERR! node -v v22.19.0
+npm error gyp ERR! node-gyp -v v11.2.0
+npm error gyp ERR! not ok
+npm error A complete log of this run can be found in: C:\Users\alicia\AppData\Local\npm-cache\_logs\2026-11-25T06_51_21_649Z-debug-0.log

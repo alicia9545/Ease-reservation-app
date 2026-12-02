@@ -1,0 +1,352 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ease airline reservation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#EDF1EF;--card:#fff;--ink:#14212B;--mute:#5B6B76;--line:#D5DEDA;--pri:#0F4C5C;--pri-ink:#fff;--acc:#E09F3E;--ok:#2E7D4F;--bad:#B3402F;--stub:#FBEFD5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E171C;--card:#16232B;--ink:#E7EEF0;--mute:#93A5AE;--line:#263741;--pri:#5CC0D3;--pri-ink:#0E171C;--acc:#E3A94F;--ok:#5FC58A;--bad:#E5836F;--stub:#2A2616}}
+
+:root[data-theme="dark"]{--bg:#0E171C;--card:#16232B;--ink:#E7EEF0;--mute:#93A5AE;--line:#263741;--pri:#5CC0D3;--pri-ink:#0E171C;--acc:#E3A94F;--ok:#5FC58A;--bad:#E5836F;--stub:#2A2616}
+html{scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:light dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+header{position:sticky;top:env(safFe-area-inset-top,0px);z-index:11;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font:700 22px 'Bricolage Grotesque',system-ui,sans-serif;color:var(--pri)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:0;color:var(--ink);font:500 14px Figtree,system-ui,sans-serif;padding:8px 10px;border-radius:8px;cursor:pointer}
+nav button:hover{background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0 0 8px}
+h1{font-size:clamp(34px,8vw,52px);font-weight:700}
+h2{font-size:24px}h3{font-size:18px}
+p{margin:0 0 12px}
+.hero{padding:12px 0 20px;max-width:34ch}
+.hero p{color:var(--mute);font-size:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:12px}
+input,select{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:inline-block;background:var(--pri);color:var(--pri-ink);border:0;border-radius:10px;padding:12px 18px;font:600 16px Figtree,system-ui,sans-serif;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:none;color:var(--pri);border:1px solid var(--pri)}
+.btn.danger{background:var(--bad);color:#fff}
+.link{background:none;border:0;color:var(--pri);font:600 15px Figtree,system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:6px 0}
+.err{color:var(--bad);font-weight:600}.okm{color:var(--ok);font-weight:600}
+.mute{color:var(--mute)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.stats .card{margin:0}.stats b{display:block;font:700 32px 'Bricolage Grotesque',system-ui,sans-serif;color:var(--pri)}
+.fl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center}
+.times{font:700 26px 'Bricolage Grotesque',system-ui,sans-serif}
+.times small{font:500 14px Figtree,system-ui,sans-serif;color:var(--mute)}
+.price{font:700 22px 'Bricolage Grotesque',system-ui,sans-serif;text-align:right}
+.pass{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px}
+.pass .main{flex:1;padding:16px;min-width:0}
+.pass .stub{width:116px;background:var(--stub);border-left:2px dashed var(--line);padding:16px 10px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.route{display:flex;align-items:center;gap:10px}
+.route b{font:700 34px 'Bricolage Grotesque',system-ui,sans-serif}
+.route .ln{flex:1;border-top:2px solid var(--pri);position:relative}
+.route .ln::after{content:"✈";position:absolute;right:-2px;top:-14px;color:var(--pri);font-size:20px;background:var(--card);padding-left:4px}
+.cities{color:var(--mute);margin-bottom:10px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:0}
+dt{font-size:12px;color:var(--mute)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.ref{font:700 22px 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.06em}
+.st{font-weight:600;font-size:13px}.st.confirmed{color:var(--ok)}.st.cancelled{color:var(--bad)}.st.pending{color:var(--acc)}.st.expired{color:var(--mute)}
+.pass.off .main,.pass.off .ref{opacity:.55}.pass.off .ref{text-decoration:line-through}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:-4px 0 18px}
+.radio{display:flex;gap:10px;align-items:center;font-weight:500;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+.radio input{width:auto;margin:0}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--line);margin:4px 6px 0 0}
+.chip.good{color:var(--ok)}.chip.warn{color:var(--acc)}.chip.bad{color:var(--bad)}.chip.best{background:var(--ok);border-color:var(--ok);color:#fff}
+.was{text-decoration:line-through;color:var(--mute);font-weight:500;font-size:15px}
+.guard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:14px;padding:16px;margin:-6px 0 14px}
+.guard h3{display:flex;align-items:center;gap:8px}.guard .tag{font:700 11px Figtree,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.ent{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.ent small{color:var(--mute);font-size:12px;grid-column:1/-1}
+.code{font:700 14px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.05em;text-align:right}
+.used{color:var(--mute);font-size:13px;font-weight:600;text-align:right}
+.alert{border-left:4px solid var(--pri)}.alert.new{border-left-color:var(--acc)}.alert p:last-child{margin:0}
+.ops{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.ops:first-of-type{border-top:0}
+.scroll{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.tbl th,.tbl td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}.tbl th{font-size:12px;color:var(--mute);font-weight:600}
+footer{max-width:760px;margin:0 auto;padding:0 16px 24px;color:var(--mute);font-size:13px}
+@media (max-width:420px){.pass .stub{width:96px}.route b{font-size:28px}.ref{font-size:17px;letter-spacing:.02em}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const AP={ABV:"Abuja",LOS:"Lagos",PHC:"Port Harcourt",KAN:"Kano",ENU:"Enugu"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const naira=n=>"₦"+Number(n).toLocaleString("en-NG");
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fdate=d=>new Date(d+"T00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+const hhmm=t=>new Date(t).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
+let token=store.get("sb_t"),me=null;
+try{me=JSON.parse(store.get("sb_u"))}catch(e){}
+if(!me)token=null;
+const setSession=(t,u)=>{token=t;me=u;store.set("sb_t",t);store.set("sb_u",JSON.stringify(u))};
+const clearSession=()=>{token=null;me=null;store.del("sb_t");store.del("sb_u")};
+
+async function api(method,path,body){
+  let r;
+  try{r=await fetch("/api"+path,{method,headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},body:body?JSON.stringify(body):undefined})}
+  catch(e){throw new Error("Can’t reach the Ease server. Check that it is running.")}
+  let d={};try{d=await r.json()}catch(e){}
+  if(!r.ok){if(r.status===401&&token&&!path.startsWith("/auth/"))clearSession();throw new Error(d.error||"Something went wrong. Try again.")}
+  return d;
+}
+const fm=x=>({date:x.departAt.slice(0,10),dep:x.departAt.slice(11),arr:x.arriveAt.slice(11),dur:Math.round((Date.parse(x.arriveAt+":00Z")-Date.parse(x.departAt+":00Z"))/6e4)});
+const today=new Date(),maxD=new Date(Date.now()+13*864e5);
+let S={v:me?"dash":"login",mode:"login",q:{f:"ABV",t:"LOS",d:iso(today),n:1},res:[],pick:null,names:[],booking:null,bk:[],busy:false,err:"",ok:"",cx:null,
+  alerts:[],alts:[],altFor:null,ops:{d:iso(today),from:"ABV",list:[],ledger:[],act:null}};
+
+async function go(v,e=""){
+  if(!token&&v!=="login")v="login";
+  if(v==="pay"&&!S.booking)v="search";
+  S.v=v;S.err=e;S.cx=null;
+  if(v==="dash"||v==="trips"){
+    S.busy=true;draw();
+    try{[S.bk,S.alerts]=await Promise.all([api("GET","/bookings"),api("GET","/notifications")])}catch(x){S.err=x.message;if(!token)S.v="login"}
+    S.busy=false;
+  }
+  if(v==="alts"){
+    S.busy=true;draw();
+    try{S.alts=await api("GET","/bookings/"+S.altFor.id+"/alternatives")}catch(x){S.err=x.message}
+    S.busy=false;
+  }
+  if(v==="ops"){
+    S.busy=true;draw();
+    try{[S.ops.list,S.ops.ledger]=await Promise.all([api("GET","/admin/flights?date="+S.ops.d),api("GET","/admin/disruptions")])}catch(x){S.err=x.message}
+    S.busy=false;
+  }
+  draw();scrollTo(0,0);
+}
+const fld=(l,n,t,x="")=>`<label>${l}<input name="${n}" type="${t}" ${x} required></label>`;
+const opts=sel=>Object.entries(AP).map(([k,v])=>`<option value="${k}"${k===sel?" selected":""}>${v} (${k})</option>`).join("");
+const errp=()=>S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:"";
+const okp=()=>S.ok?`<p class="okm" role="status">${esc(S.ok)}</p>`:"";
+function pass(b){
+  const f=b.flight,off=b.status==="cancelled"||b.status==="expired";
+  const label={pending:"awaiting payment",confirmed:"confirmed",cancelled:"cancelled",expired:"hold expired"}[b.status];
+  return `<article class="pass${off?" off":""}"><div class="main"><div class="route"><b>${f.origin}</b><span class="ln"></span><b>${f.destination}</b></div>
+  <div class="cities">${AP[f.origin]||f.origin} to ${AP[f.destination]||f.destination}</div>
+  <dl><div><dt>Date</dt><dd>${fdate(f.departAt.slice(0,10))}</dd></div><div><dt>Departs</dt><dd>${f.departAt.slice(11)}${f.status==="delayed"&&f.scheduledDepartAt!==f.departAt?` <span class="was">${f.scheduledDepartAt.slice(11)}</span>`:""}</dd></div><div><dt>Flight</dt><dd>${esc(f.flightNo)}</dd></div><div><dt>Total</dt><dd>${naira(b.total)}</dd></div><div style="grid-column:1/-1"><dt>Passengers</dt><dd>${b.passengers.map(esc).join(", ")}</dd></div></dl></div>
+  <div class="stub"><div class="mute" style="font-size:12px">Reference</div><div class="ref">${b.reference}</div><span class="st ${b.status}">${label}</span></div></article>`;
+}
+// FlightGuard: on-time score chip and the rights panel under a boarding pass
+const dmin=m=>m>=60?Math.floor(m/60)+" h"+(m%60?" "+m%60+" min":""):m+" min";
+function relChip(r){
+  if(!r)return `<span class="chip">New flight, no record yet</span>`;
+  const c=r.onTimePct>=80?"good":r.onTimePct>=60?"warn":"bad";
+  return `<span class="chip ${c}" title="${r.flights} flights in the last 30 days: ${r.late} late, ${r.cancelled} cancelled">On time ${r.onTimePct}%${r.late?`, late ones avg ${dmin(r.avgDelayMin)}`:""}</span>`;
+}
+const STATUS_TXT={issued:"Ready",used:"Used"};
+function guardPanel(b){
+  const p=b.protection,f=b.flight;if(!p)return "";
+  const d=p.disruption,moved=p.changes.length;
+  if(!d&&!moved&&!p.entitlements.length)return "";
+  let head="";
+  if(b.status==="cancelled"&&p.entitlements.some(e=>e.kind==="refund"))head=`Your flight was cancelled and no replacement had seats, so you were refunded in full.`;
+  else if(moved){const c=p.changes[p.changes.length-1];head=`${esc(c.reason)}. You are now on ${esc(c.toFlight)}, departing ${fdate(c.toDepartAt.slice(0,10))} at ${c.toDepartAt.slice(11)}, at no extra cost.`}
+  else if(d&&d.kind==="delay")head=`Delayed ${dmin(d.delayMinutes)}. New departure ${f.departAt.slice(11)} (was ${f.scheduledDepartAt.slice(11)}).`;
+  if(d&&d.reason)head+=` <span class="mute">Reason given: ${esc(d.reason)}.</span>`;
+  const ents=p.entitlements.filter(e=>e.kind!=="choice"||e.status==="used");
+  const rows=ents.map(e=>`<div class="ent"><div><b>${esc(e.title)}</b>${e.amount?` <span class="mute">${naira(e.amount)}</span>`:""}</div>
+    ${e.kind==="refund"?`<div class="used">Paid</div>`:e.kind==="choice"?`<div class="used">Used</div>`:e.status==="used"?`<div class="used">Used</div>`:`<div class="code">${esc(e.code)}</div>`}
+    <small>${esc(e.rule)}</small></div>`).join("");
+  return `<section class="guard" aria-label="FlightGuard"><h3><span class="tag">FlightGuard</span></h3><p>${head}</p>
+    ${rows?`<p class="mute" style="margin:0 0 4px">What the airline owes you. Show the codes at the airline desk.</p>${rows}`:""}
+    ${p.canChangeFree?`<p style="margin:12px 0 0"><b>You can change flight for free or take a full refund.</b></p><div class="acts" style="margin:8px 0 0">${S.v==="trips"?`<button class="btn" data-a="alts" data-v="${b.id}">Choose another flight</button>`:`<button class="btn" data-a="go" data-v="trips">Manage in My trips</button>`}</div>`:""}
+  </section>`;
+}
+function alertsCard(){
+  const a=S.alerts.slice(0,3);if(!a.length)return "";
+  const unread=S.alerts.some(x=>!x.readAt);
+  return `<h2>Flight alerts</h2>${a.map(n=>`<div class="card alert${n.readAt?"":" new"}"><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p></div>`).join("")}
+  ${unread?`<p><button class="link" data-a="readall">Mark alerts as read</button></p>`:""}`;
+}
+function head(){
+  return `<header><div class="bar"><span class="brand">Ease</span>${token?`<nav><button data-a="go" data-v="dash">Home</button><button data-a="go" data-v="search">Search flights</button><button data-a="go" data-v="trips">My trips</button>${me&&me.role==="admin"?`<button data-a="go" data-v="ops">Operations</button>`:""}<button data-a="out">Log out</button></nav>`:""}</div></header>`;
+}
+const loading=()=>`<p class="mute" role="status">Loading your trips…</p>`;
+const bestId=()=>{const r=S.res.filter(x=>x.reliability&&x.seatsAvailable>=S.q.n);if(r.length<2)return null;const top=r.reduce((a,b)=>b.reliability.onTimePct>a.reliability.onTimePct?b:a);return r.every(x=>x===top||x.reliability.onTimePct<top.reliability.onTimePct)?top.id:null};
+const V={
+login(){
+  const r=S.mode==="reg";
+  return `<div class="hero"><h1>Where to next?</h1><p>Book flights across Nigeria in a few taps, then manage every trip in one place.</p></div>
+  <form class="card" data-f="auth"><h2>${r?"Create your account":"Log in"}</h2>${okp()}${errp()}
+  ${r?fld("Full name","name","text",'autocomplete="name"'):""}${fld("Email","email","email",'autocomplete="email"')}${fld("Password","password","password",'autocomplete="'+(r?"new":"current")+'-password"')}
+  ${r?`<p class="mute">Use at least 8 characters with letters and numbers.</p>`:""}
+  <button class="btn" type="submit">${r?"Create account":"Log in"}</button>
+  <p style="margin:12px 0 0"><button type="button" class="link" data-a="mode">${r?"I already have an account":"New here? Create an account"}</button></p></form>`;
+},
+dash(){
+  if(S.busy)return loading();
+  const all=S.bk,conf=all.filter(b=>b.status==="confirmed");
+  const up=conf.filter(b=>b.flight.departAt.slice(0,10)>=iso(today)).sort((a,b)=>a.flight.departAt.localeCompare(b.flight.departAt))[0];
+  return `<h1>Hello, ${esc(me.name.split(" ")[0])}</h1>${errp()}${alertsCard()}
+  <div class="stats"><div class="card"><b>${conf.length}</b>Confirmed trips</div><div class="card"><b>${all.filter(b=>b.status==="cancelled").length}</b>Cancelled trips</div></div>
+  <h2>Your next trip</h2>${up?pass(up)+guardPanel(up):`<div class="card"><p>No upcoming trips. Search flights to book your first one.</p></div>`}
+  <button class="btn" data-a="go" data-v="search">Search flights</button>`;
+},
+search(){
+  const q=S.q;
+  return `<h1>Find a flight</h1><form class="card" data-f="search">${errp()}
+  <div class="row"><label>From<select name="f">${opts(q.f)}</select></label><label>To<select name="t">${opts(q.t)}</select></label></div>
+  <div class="row"><label>Date<input name="d" type="date" min="${iso(today)}" max="${iso(maxD)}" value="${q.d}" required></label>
+  <label>Passengers<select name="n">${[1,2,3,4].map(n=>`<option${n===q.n?" selected":""}>${n}</option>`).join("")}</select></label></div>
+  <button class="btn" type="submit">Search flights</button></form>
+  <div class="card"><h3>Every trip is protected by FlightGuard</h3><p class="mute" style="margin:0">If your flight is delayed or cancelled, Ease applies your rights under the Nigeria Civil Aviation Regulations, Part 19, for you: refreshments after 2 hours, a free change or full refund after 3, meals after 4, a hotel if you are stuck overnight, and 25% compensation for a late cancellation. If a flight is cancelled, we move you to the next one with free seats straight away.</p></div>`;
+},
+results(){
+  const q=S.q;
+  return `<h1>${AP[q.f]} to ${AP[q.t]}</h1><p class="mute">${fdate(q.d)}, ${q.n} passenger${q.n>1?"s":""}</p>${errp()}
+  ${S.res.length?S.res.map(x=>{const m=fm(x),short=x.seatsAvailable<q.n;return `<div class="card fl"><div><div class="times">${m.dep} <small>to</small> ${m.arr}${x.delayMinutes?` <span class="was">${x.scheduledDepartAt.slice(11)}</span>`:""}</div><div class="mute">${esc(x.flightNo)}, ${m.dur} min, ${x.seatsAvailable>0?x.seatsAvailable+" seats left":"sold out"}</div>
+  <div>${x.id===bestId()?`<span class="chip best">Most reliable</span>`:""}${x.delayMinutes?`<span class="chip bad">Delayed ${dmin(x.delayMinutes)} today</span>`:""}${relChip(x.reliability)}</div></div>
+  <div><div class="price">${naira(x.price)}</div><button class="btn" style="margin-top:6px;width:100%" data-a="pick" data-v="${x.id}"${short?" disabled":""}>${short?(x.seatsAvailable?"Only "+x.seatsAvailable+" left":"Sold out"):"Book flight"}</button></div></div>`}).join(""):`<div class="card"><p>No flights left on this date. Try another day.</p></div>`}
+  <button class="link" data-a="go" data-v="search">Change search</button>`;
+},
+pax(){
+  const p=S.pick,m=fm(p);
+  return `<h1>Passenger details</h1><p class="mute">${AP[p.origin]} to ${AP[p.destination]}, ${fdate(m.date)}, ${m.dep}</p>
+  <form class="card" data-f="pax">${errp()}
+  ${S.names.map((n,i)=>fld("Passenger "+(i+1)+" full name","p"+i,"text",'autocomplete="name" value="'+esc(n)+'"')).join("")}
+  <p>Total: <b>${naira(p.price*S.q.n)}</b></p><p class="mute">Your seats are held for 15 minutes once you continue.</p><button class="btn" type="submit">Continue to payment</button></form>`;
+},
+pay(){
+  const b=S.booking,f=b.flight;
+  return `<h1>Payment</h1><form class="card" data-f="pay">${errp()}
+  <p>${esc(f.flightNo)}, ${AP[f.origin]} to ${AP[f.destination]}<br><span class="mute">${b.passengers.map(esc).join(", ")}</span></p>
+  <p class="mute">Seats held until ${hhmm(b.holdExpiresAt)}. Reference ${b.reference}.</p>
+  <label class="radio"><input type="radio" name="m" value="Card" checked> Card</label><label class="radio"><input type="radio" name="m" value="Bank transfer"> Bank transfer</label>
+  <p class="mute">Demo only. No real payment is taken.</p><button class="btn" type="submit">Pay ${naira(b.total)}</button>
+  <p style="margin:12px 0 0"><button type="button" class="link" data-a="rel">Cancel and release seats</button></p></form>`;
+},
+done(){
+  return `<h1>You’re booked</h1><p class="mute">Show this reference at check-in.</p>${pass(S.booking)}<div class="acts"><button class="btn" data-a="go" data-v="trips">View my trips</button><button class="btn ghost" data-a="go" data-v="search">Book another</button></div>`;
+},
+alts(){
+  if(S.busy)return loading();
+  const b=S.altFor,f=b.flight;
+  return `<h1>Choose another flight</h1><p class="mute">${AP[f.origin]||f.origin} to ${AP[f.destination]||f.destination}, ${b.seats} passenger${b.seats>1?"s":""}. No fare difference, no fee.</p>${errp()}
+  ${S.alts.length?S.alts.map(x=>{const m=fm(x);return `<div class="card fl"><div><div class="times">${m.dep} <small>to</small> ${m.arr}</div><div class="mute">${fdate(m.date)}, ${esc(x.flightNo)}, ${x.seatsAvailable} seats left</div><div>${x.status==="delayed"?`<span class="chip bad">Delayed</span>`:""}${relChip(x.reliability)}</div></div>
+  <div><button class="btn" data-a="rebook" data-v="${x.id}">Move to this flight</button></div></div>`}).join(""):`<div class="card"><p>No other flights on this route have enough seats in the next 48 hours. You can still take a full refund from My trips.</p></div>`}
+  <button class="link" data-a="go" data-v="trips">Back to my trips</button>`;
+},
+ops(){
+  if(S.busy)return `<p class="mute" role="status">Loading operations…</p>`;
+  const o=S.ops,list=o.list.filter(x=>x.origin===o.from);
+  const st={scheduled:"",delayed:`<span class="chip warn">Delayed</span>`,cancelled:`<span class="chip bad">Cancelled</span>`};
+  return `<h1>Operations</h1><p class="mute">Report a delay or cancellation and FlightGuard protects every passenger on the flight at once.</p>${okp()}${errp()}
+  <form class="card" data-f="opsq"><div class="row"><label>Date<input name="d" type="date" value="${o.d}" required></label><label>Departing from<select name="from">${opts(o.from)}</select></label></div><button class="btn ghost" type="submit">Show departures</button></form>
+  <div class="card">${list.length?list.map(x=>{const open=o.act&&o.act.id===x.id,gone=x.departAt<=new Date(Date.now()+36e5).toISOString().slice(0,16),live=x.status!=="cancelled"&&!gone;
+    return `<div class="ops"><div><b>${esc(x.flightNo)}</b> ${x.origin} to ${esc(x.destination)}, ${x.departAt.slice(11)}${x.status==="delayed"?` <span class="was">${x.scheduledDepartAt.slice(11)}</span>`:""} ${st[x.status]}${gone&&x.status!=="cancelled"?`<span class="chip">Departed</span>`:""}<br><span class="mute">${x.passengers} confirmed passenger${x.passengers===1?"":"s"}</span></div>
+    <div>${live&&!open?`<button class="link" data-a="opsact" data-v="${x.id}" data-k="delay">Delay</button> <button class="link" data-a="opsact" data-v="${x.id}" data-k="cancel">Cancel</button>`:""}</div>
+    ${open?`<form data-f="disrupt" style="grid-column:1/-1">${o.act.kind==="delay"?`<label>Delay by<select name="minutes">${[30,60,90,120,150,180,210,240,300,360].map(m=>`<option value="${m}"${m===180?" selected":""}>${dmin(m)}</option>`).join("")}</select></label>`:""}
+      <label>Reason passengers will see<input name="reason" required minlength="3" maxlength="200" placeholder="${o.act.kind==="delay"?"Late arrival of inbound aircraft":"Aircraft technical fault"}"></label>
+      <div class="acts" style="margin:0"><button class="btn${o.act.kind==="cancel"?" danger":""}" type="submit">${o.act.kind==="delay"?"Report delay":"Cancel flight"}</button><button type="button" class="btn ghost" data-a="opsx">Back</button></div></form>`:""}</div>`}).join(""):`<p class="mute" style="margin:0">No departures from ${AP[o.from]} on this date.</p>`}</div>
+  <form class="card" data-f="redeem"><h2>Airport desk</h2><label>Voucher code<input name="code" required placeholder="FG-AB12CD34" autocomplete="off" style="text-transform:uppercase"></label><button class="btn" type="submit">Redeem voucher</button></form>
+  <h2>Compliance ledger</h2><p class="mute">What each disruption owed passengers under Part 19, and what has been delivered.</p>
+  <div class="card scroll">${o.ledger.length?`<table class="tbl"><thead><tr><th>Flight</th><th>Event</th><th>Notice</th><th>Rights issued</th><th>Delivered</th><th>Compensation</th></tr></thead><tbody>
+  ${o.ledger.map(r=>`<tr><td><b>${esc(r.flightNo)}</b><br><span class="mute">${r.origin}–${esc(r.destination)}, ${r.schedDepartAt.replace("T"," ")}</span></td><td>${r.kind==="delay"?"Delay "+dmin(r.delayMinutes):"Cancelled"}<br><span class="mute">${esc(r.reason)}</span></td>
+  <td>${r.noticeOnTime?`<span class="okm">${r.noticeMinutes>=0?dmin(r.noticeMinutes)+" ahead":"On time"}</span>`:`<span class="err">Late</span>`}</td><td>${r.issued}</td><td>${r.used} of ${r.issued}${r.outstanding?`<br><span class="err">${r.outstanding} outstanding</span>`:""}</td><td>${naira(r.compensationPaid)} of ${naira(r.compensationOwed)}</td></tr>`).join("")}</tbody></table>`:`<p class="mute" style="margin:0">No disruptions reported yet.</p>`}</div>`;
+},
+trips(){
+  if(S.busy)return loading();
+  const all=S.bk;
+  return `<h1>My trips</h1>${okp()}${errp()}${all.length?all.map(b=>{
+    const live=b.status==="confirmed"||b.status==="pending",id=String(b.id);
+    return pass(b)+guardPanel(b)+(live?`<div class="acts">${b.status==="pending"?`<button class="btn" data-a="topay" data-v="${id}">Pay now</button>`:""}${S.cx===id?`<button class="btn danger" data-a="docx" data-v="${id}">Yes, cancel booking</button><button class="btn ghost" data-a="nocx">Keep booking</button>`:`<button class="btn ghost" data-a="cx" data-v="${id}">${b.protection&&b.protection.canChangeFree?"Take a full refund":"Cancel booking"}</button>`}</div>`:"");
+  }).join(""):`<div class="card"><p>You have no trips yet. Search flights to make your first booking.</p><button class="btn" data-a="go" data-v="search">Search flights</button></div>`}`;
+}};
+function draw(){
+  $("#app").innerHTML=head()+`<main class="wrap">${V[S.v]()}</main><footer>INS 401 Group 8 prototype, connected to the Ease API.</footer>`;
+  S.ok="";
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;
+  const a=b.dataset.a,v=b.dataset.v;
+  try{
+    if(a==="go")go(v);
+    else if(a==="mode"){S.mode=S.mode==="reg"?"login":"reg";go("login")}
+    else if(a==="pick"){S.pick=S.res.find(x=>String(x.id)===v);S.names=Array(S.q.n).fill("");go("pax")}
+    else if(a==="cx"){S.cx=v;draw()}
+    else if(a==="nocx"){S.cx=null;draw()}
+    else if(a==="topay"){S.booking=S.bk.find(x=>String(x.id)===v);go("pay")}
+    else if(a==="docx"){
+      const r=await api("DELETE","/bookings/"+v);
+      S.ok="Booking "+r.booking.reference+" cancelled."+(r.refund?" Your "+naira(r.refund)+" refund returns to your original method (simulated).":"");
+      go("trips");
+    }
+    else if(a==="rel"){await api("DELETE","/bookings/"+S.booking.id);S.booking=null;go("search")}
+    else if(a==="alts"){S.altFor=S.bk.find(x=>String(x.id)===v);go("alts")}
+    else if(a==="rebook"){
+      const r=await api("POST","/bookings/"+S.altFor.id+"/rebook",{flightId:+v});
+      S.ok="Done. Booking "+r.reference+" is now on "+r.flight.flightNo+", departing "+fdate(r.flight.departAt.slice(0,10))+" at "+r.flight.departAt.slice(11)+".";go("trips");
+    }
+    else if(a==="readall"){await api("POST","/notifications/read");S.alerts.forEach(x=>x.readAt=x.readAt||"now");draw()}
+    else if(a==="opsact"){S.ops.act={id:+v,kind:b.dataset.k};S.err="";draw()}
+    else if(a==="opsx"){S.ops.act=null;draw()}
+    else if(a==="out"){try{await api("POST","/auth/logout")}catch(x){}clearSession();S.mode="login";S.bk=[];go("login")}
+  }catch(x){if(S.v==="alts"){S.err=x.message;draw()}else go(S.v==="trips"?"trips":S.v,x.message)}
+});
+document.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const f=e.target,k=f.dataset.f,d=Object.fromEntries(new FormData(f)),btn=f.querySelector("[type=submit]");
+  if(btn){btn.disabled=true;btn.textContent="Please wait"}
+  try{
+    if(k==="auth"){
+      if(S.mode==="reg"){
+        await api("POST","/auth/register",{name:d.name,email:d.email,password:d.password});
+        S.mode="login";S.ok="Account created. Log in to continue.";return go("login");
+      }
+      const r=await api("POST","/auth/login",{email:d.email,password:d.password});
+      setSession(r.token,r.user);return go("dash");
+    }
+    if(k==="search"){
+      S.q={f:d.f,t:d.t,d:d.d,n:+d.n};
+      if(d.f===d.t)throw new Error("Choose different departure and arrival cities.");
+      S.res=await api("GET",`/flights?from=${d.f}&to=${d.t}&date=${d.d}`);
+      return go("results");
+    }
+    if(k==="pax"){
+      S.names=Object.keys(d).map(x=>d[x].trim());
+      if(S.names.some(n=>n.length<2))throw new Error("Enter each passenger’s full name.");
+      S.booking=await api("POST","/bookings",{flightId:S.pick.id,passengers:S.names});
+      return go("pay");
+    }
+    if(k==="pay"){
+      S.booking=await api("POST","/payments",{bookingId:S.booking.id,method:d.m});
+      return go("done");
+    }
+    if(k==="opsq"){S.ops.d=d.d;S.ops.from=d.from;S.ops.act=null;return go("ops")}
+    if(k==="disrupt"){
+      const act=S.ops.act,r=await api("POST","/admin/flights/"+act.id+"/disruptions",{kind:act.kind,minutes:d.minutes?+d.minutes:undefined,reason:d.reason});
+      S.ops.act=null;
+      S.ok=`${act.kind==="delay"?"Delay":"Cancellation"} reported. ${r.bookings} booking${r.bookings===1?"":"s"} affected: ${r.rerouted} moved to another flight, ${r.refunded} refunded, ${r.entitlementsIssued} rights issued${r.compensation?", "+naira(r.compensation)+" compensation owed":""}. Passengers have been alerted.`;
+      return go("ops");
+    }
+    if(k==="redeem"){
+      const r=await api("POST","/admin/entitlements/redeem",{code:d.code});
+      S.ok=`Voucher ${r.code} redeemed: ${r.title}${r.amount?" ("+naira(r.amount)+")":""}.`;
+      return go("ops");
+    }
+  }catch(x){
+    const back={auth:"login",search:"search",pax:"pax",pay:"pay",opsq:"ops",disrupt:"ops",redeem:"ops"}[k];
+    if(k==="disrupt"||k==="redeem"){S.err=x.message;if(btn){btn.disabled=false;btn.textContent=k==="redeem"?"Redeem voucher":"Try again"}return draw()}
+    go(k==="pay"&&/hold ran out/.test(x.message)?"search":back,x.message);
+  }
+});
+go(S.v);
+</script>
+</body>
+</html>
